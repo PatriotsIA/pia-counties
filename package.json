@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "generate:seo": "tsx scripts/generate-seo.ts",
+    "postbuild": "node scripts/check-state-assets.mjs",
     "build": "npm run generate:seo && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
