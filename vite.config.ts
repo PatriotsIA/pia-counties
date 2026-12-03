@@ -1,3 +1,4 @@
+import { stateAssets } from "./scripts/state-assets.ts";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { getCountyCalendarFeed } from "./src/data/counties";
@@ -224,7 +225,7 @@ export default defineConfig(({ mode }) => {
   const candidateApiBase = env.VITE_CANDIDATE_API_BASE?.replace(/\/+$/, "");
 
   return {
-    plugins: [
+    plugins: [stateAssets(),
       ...(env.VITE_DEPLOYMENT_ENV === "staging" ? [{
         name: "pia-staging-noindex",
         transformIndexHtml: (html: string) => html.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex,nofollow,noarchive" />'),
